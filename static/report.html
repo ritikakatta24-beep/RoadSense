@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoadSense — Inspection Report</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'light-primary': '#4500BE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5E23E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#6350A7',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7DEFF',
+        'light-on-secondary-container': '#1F0060',
+        'light-tertiary': '#722600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#370E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF7FF',
+        'light-on-background': '#1D1A25',
+        'light-surface': '#FDF7FF',
+        'light-surface-dim': '#DED7E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F1FF',
+        'light-surface-container': '#F2EBFA',
+        'light-surface-container-high': '#ECE5F5',
+        'light-surface-container-highest': '#E6E0EF',
+        'light-on-surface': '#1D1A25',
+        'light-surface-variant': '#E7DFF5',
+        'light-on-surface-variant': '#494456',
+        'light-outline': '#7A7488',
+        'light-outline-variant': '#CAC3D9',
+        'light-inverse-surface': '#322F3A',
+        'light-inverse-on-surface': '#F5EEFD',
+        'light-inverse-primary': '#CCBDFF',
+        'dark-primary': '#CCBDFF',
+        'dark-on-primary': '#350097',
+        'dark-primary-container': '#5E23E8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#CCBDFF',
+        'dark-on-secondary': '#341F75',
+        'dark-secondary-container': '#4E3A8F',
+        'dark-on-secondary-container': '#E7DEFF',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#591C00',
+        'dark-tertiary-container': '#993600',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121C',
+        'dark-on-background': '#E6E0EF',
+        'dark-surface': '#14121C',
+        'dark-surface-dim': '#14121C',
+        'dark-surface-bright': '#3B3743',
+        'dark-surface-container-lowest': '#0F0D17',
+        'dark-surface-container-low': '#1D1A25',
+        'dark-surface-container': '#211E29',
+        'dark-surface-container-high': '#2B2833',
+        'dark-surface-container-highest': '#36333E',
+        'dark-on-surface': '#E6E0EF',
+        'dark-surface-variant': '#494456',
+        'dark-on-surface-variant': '#CAC3D9',
+        'dark-outline': '#948EA2',
+        'dark-outline-variant': '#494456',
+        'dark-inverse-surface': '#E6E0EF',
+        'dark-inverse-on-surface': '#322F3A',
+        'dark-inverse-primary': '#6630F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="/review.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Application Header & Primary Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <img src="/RoadSense_Pothole_Detection_Logo.png" alt="RoadSense — Detect, Analyze, Report" class="h-10 w-auto object-contain">
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs">
+            <a href="/" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Video Detection</span>
+            </a>
+            <a href="/map.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Map &amp; Analytics</span>
+            </a>
+            <a href="/report.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-label">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Inspection Report</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_call</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Upload Video</span>
+          </a>
+
+          <button id="btn-download-report-header" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded font-label hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Download Report</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Report Document Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Export & Action Banner -->
+      <section class="bg-light-surface-container-low border border-light-primary rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">MUNICIPAL &amp; CIVIC COMPLAINT READY</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            Official Road Inspection Report — Oakridge Ave
+          </h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
+            Includes 49 geotagged potholes &amp; cracks, severity ratings, and annotated video evidence.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button id="btn-download-pdf" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded font-label hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Download PDF</span>
+          </button>
+
+          <button id="btn-export-csv" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Export CSV</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Download Toast Feedback -->
+      <div id="download-toast" role="status" class="hidden bg-success-container text-on-success-container border border-success rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span id="download-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">Inspection report prepared for download.</span>
+        </div>
+        <button id="btn-close-toast" type="button" aria-label="Dismiss notification" class="text-on-success-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Formal Report Sheet -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Report Metadata Header -->
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">REPORT ID: RS-2026-1209-W4</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Oakridge Ave Corridor (Ward 4)
+            </h2>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+              Scanned Dec 9, 2026 · 2.4 km · Dashcam Video (02:14, 30 fps)
+            </p>
+          </div>
+
+          <div class="flex flex-col items-start sm:items-end gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Road Health Index</span>
+            <span data-design-text-token="display-lg" class="font-display text-display-lg text-light-primary tabular-nums">64 / 100</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-error">Priority Maintenance Recommended</span>
+          </div>
+        </header>
+
+        <!-- Summary Metrics Row -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+          <div class="bg-light-surface-container-low rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Severe Potholes</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-error tabular-nums">6</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Moderate Potholes</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">12</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Surface Cracks</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">31</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Crack Length</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">42.6 m</span>
+          </div>
+        </section>
+
+        <!-- Detailed Defect Inventory Table -->
+        <section class="flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Geotagged Defect Inventory
+          </h3>
+          <div class="overflow-x-auto border border-light-outline-variant rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">ID</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Defect Type</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Dimensions</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">GPS Coordinates</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Timestamp</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Confidence</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums">P-01</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Severe Pothole</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-body-md text-light-on-surface">42 cm × 34 cm</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">37.7749° N, 122.4194° W</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">00:42.8</td>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary tabular-nums">96%</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums">C-01</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Alligator Crack</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-body-md text-light-on-surface">1.8 m span</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">37.7753° N, 122.4188° W</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">00:58.1</td>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary tabular-nums">91%</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums">P-02</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Severe Pothole</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-body-md text-light-on-surface">36 cm × 29 cm</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">37.7758° N, 122.4179° W</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">01:15.4</td>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary tabular-nums">94%</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums">C-02</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Longitudinal Crack</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-body-md text-light-on-surface">2.4 m seam</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">37.7764° N, 122.4169° W</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">01:49.0</td>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary tabular-nums">88%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Annotated Evidence Snapshot -->
+        <section class="flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Annotated Video Evidence Snapshot
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-center bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md">
+            <div class="relative rounded overflow-hidden border border-light-outline-variant aspect-video">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuBlzS5ZpIB0SHRbYewhougBmPkuNdX6xyP6l_fp1StdNGA1ywjXCkZSA_czi4yb-pZ81kWjq2mnme4yLSmTzxEsmHxcl735o4fJ3QJDM2I9kaxriU2QY14MVmZu9QZ99QxMTVAURAZU7tZu8rnaTtuyDC9g3L4kSW0CmBtumjVp1fwxvf6MqiljhHRt3bI3gKDCONDlZepPnHTSc49ovZCJV9_EIYOxFvvaEXmJBGZ0wFoAu0WgIRI_uz7sM" alt="Annotated pothole evidence frame" class="w-full h-full object-cover">
+              <div class="absolute left-[34%] top-[54%] w-[26%] h-[22%] border-2 border-light-error rounded-sm"></div>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">EVIDENCE FRAME #1,284</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Severe Center-Lane Pothole (P-01)</p>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+                Detected at 00:42.8 on Oakridge Ave near Elm Blvd intersection (37.7749° N, 122.4194° W). Recommended for immediate asphalt patching.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('download-toast');
+      const toastText = document.getElementById('download-toast-text');
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+      }
+      document.getElementById('btn-download-report-header').addEventListener('click', () => {
+        showToast('RoadSense PDF Inspection Report (RS-2026-1209-W4) is ready.');
+      });
+      document.getElementById('btn-download-pdf').addEventListener('click', () => {
+        showToast('RoadSense PDF Inspection Report (RS-2026-1209-W4) is ready.');
+      });
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        showToast('CSV Defect Inventory (49 rows) is ready.');
+      });
+      document.getElementById('btn-close-toast').addEventListener('click', () => {
+        toast.classList.add('hidden');
+      });
+    })();
+  </script>
+<script>
+(async function () {
+  await RS_REVIEW.ready;
+  const R = RS_REVIEW;
+  const rv = R.counts;
+
+  const text = await (await fetch('/data/report.csv')).text();
+  const lines = text.trim().split('\n');
+  const head = lines[0].split(',');
+  const rows = lines.slice(1).map(l => {
+    const v = l.split(','); const o = {};
+    head.forEach((h, i) => o[h.trim()] = v[i].trim());
+    return o;
+  }).sort((a, b) => parseFloat(a.start) - parseFloat(b.start));
+
+  const vid = document.createElement('video');
+  vid.preload = 'metadata'; vid.src = '/data/annotated.mp4';
+  const duration = await new Promise(res => {
+    vid.addEventListener('loadedmetadata', () => res(vid.duration));
+    vid.addEventListener('error', () => res(0));
+  });
+
+  const fmt = s => { const t = parseFloat(s), m = Math.floor(t / 60);
+    return String(m).padStart(2, '0') + ':' + (t - m * 60).toFixed(1).padStart(4, '0'); };
+  const label = t => t === 'alligator_crack' ? 'Alligator crack' : t === 'crack' ? 'Crack' : 'Pothole';
+  const count = (k, v) => rows.filter(r => r[k] === v).length;
+  const perMin = duration ? (rows.length / (duration / 60)).toFixed(1) : '—';
+  const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  // ---- banner + review summary ----
+  const banner = document.querySelector('main > section:first-child');
+  banner.querySelector('span').textContent = 'AUTOMATED ANALYSIS · ESTIMATED';
+  banner.querySelector('h1').textContent = 'Road Inspection Report — Bike Video';
+  banner.querySelector('p').textContent =
+    `Includes ${rows.length} detections with estimated severity and annotated video. Some damage is missed.`;
+  const rnote = document.createElement('p');
+  rnote.className = 'text-body-sm text-light-on-surface';
+  rnote.innerHTML = `<b>Review:</b> ${rv.total} automatic detections · ${rv.confirmed} confirmed · ${rv.corrected} corrected · ${rv.rejected} rejected · ${rv.pending} not reviewed yet.` +
+    (R.rejected.length ? '<br>Rejected after review: ' + R.rejected.map(x => `#${x.track_id} (${x.reason})`).join(', ') : '');
+  banner.appendChild(rnote);
+
+  // ---- report header ----
+  const head2 = document.querySelector('article > header');
+  const left = head2.children[0], right = head2.children[1];
+  left.children[0].textContent = 'REPORT DATE: ' + today;
+  left.children[1].textContent = 'Bike video · rural road';
+  left.children[2].textContent = `${Math.round(duration)} s analysed · 30 fps · model: YOLO11s (RDD2022 India)`;
+  right.children[0].textContent = 'Detections per minute';
+  right.children[1].textContent = perMin;
+  right.children[2].textContent = 'Estimated, not an official rating';
+  right.children[2].className = 'text-body-sm text-light-on-surface-variant';
+
+  // ---- four summary cells ----
+  const cells = document.querySelectorAll('article > section.grid > div');
+  const setCell = (c, name, val) => { c.children[0].textContent = name; c.children[1].textContent = val; };
+  setCell(cells[0], 'High severity (est.)', count('severity', 'High'));
+  setCell(cells[1], 'Medium severity (est.)', count('severity', 'Medium'));
+  setCell(cells[2], 'Potholes', count('type', 'pothole'));
+  setCell(cells[3], 'Cracks', rows.length - count('type', 'pothole'));
+
+  // ---- table ----
+  const sections = document.querySelectorAll('article > section');
+  const sevCls = {
+    High: 'bg-light-error-container text-light-on-error-container',
+    Medium: 'bg-warning-container text-on-warning-container',
+    Low: 'bg-success-container text-on-success-container'
+  };
+  let p = 0, c = 0;
+  const items = rows.map(r => ({
+    ...r,
+    id: r.type === 'pothole' ? 'P-' + String(++p).padStart(2, '0') : 'C-' + String(++c).padStart(2, '0'),
+        orig: (R.all.find(o => o.track_id === r.track_id) || r).type,
+    img: `/data/snapshots/${r.track_id}_${(R.all.find(o => o.track_id === r.track_id) || r).type}_${r.severity}.jpg`
+  }));
+
+  const tableSec = sections[1];
+  tableSec.querySelector('h3').textContent = 'Detection Inventory';
+  const th = 'px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant';
+  tableSec.querySelector('thead tr').innerHTML =
+    ['ID', 'Type', 'Severity (est.)', 'Score', 'Time', 'Confidence', 'Evidence']
+      .map(h => `<th class="${th}">${h}</th>`).join('');
+  tableSec.querySelector('tbody').innerHTML = items.map(r => `<tr>
+      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums">${r.id}</td>
+      <td class="px-gutter-md py-gutter-sm text-body-md text-light-on-surface">${label(r.type)}</td>
+      <td class="px-gutter-md py-gutter-sm"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ${sevCls[r.severity] || sevCls.Low} font-label text-label-sm">${r.severity}</span></td>
+      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${r.score}</td>
+      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${fmt(r.start)}</td>
+      <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary tabular-nums">${Math.round(r.conf * 100)}%</td>
+      <td class="px-gutter-md py-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="${r.img}" target="_blank"><img src="${r.img}" loading="lazy" alt="${r.id}" class="w-20 h-12 object-cover rounded border border-light-outline-variant"></a>
+          <a href="/?t=${r.start}" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>Watch in video
+          </a>
+        </div>
+      </td>
+    </tr>`).join('');
+
+  // ---- review button + evidence gallery ----
+  sections[2].innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-light-secondary-container border border-light-primary rounded p-gutter-md print:hidden">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-primary">REVIEW BEFORE YOU SHARE</span>
+        <span class="text-body-sm text-light-on-surface">Check each snapshot: confirm it, reject a false alarm, or fix the type. This report updates with your choices. ${rv.pending} of ${rv.total} not reviewed yet.</span>
+      </div>
+      <a href="/review.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rule</span>Review these snapshots
+      </a>
+    </div>
+    <h3 class="font-headline text-headline-sm text-light-on-surface">Evidence Gallery (${items.length})</h3>
+    <p class="text-body-sm text-light-on-surface-variant">Each image is the frame saved by the detector for that detection. Detections are automatic and severity is estimated.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+      ${items.map(r => `
+        <figure class="break-inside-avoid flex flex-col gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+          <img src="${r.img}" loading="lazy" alt="${r.id}" class="w-full aspect-video object-cover rounded border border-light-outline-variant" onerror="this.alt='Snapshot missing'">
+          <figcaption class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-error">${r.id} · TRACK #${r.track_id} · ${fmt(r.start)}</span>
+            <span class="text-body-sm text-light-on-surface">${label(r.type)} · ${r.severity} (est.) · ${Math.round(r.conf * 100)}% confidence</span>
+                        ${r.orig !== r.type ? `<span class="text-body-sm text-warning">Corrected after review: model label was "${label(r.orig)}", reviewed as "${label(r.type)}". The box text in the image is the model's label.</span>` : ''}
+            <a href="/?t=${r.start}" class="font-label text-label-sm text-light-primary underline">Watch in video at ${fmt(r.start)}</a>
+          </figcaption>
+        </figure>`).join('')}
+    </div>`;
+
+  // ---- buttons ----
+  const toast = m => { document.getElementById('download-toast-text').textContent = m; };
+  document.getElementById('btn-export-csv').addEventListener('click', () => {
+    const hdr = R.head.concat(['review_status', 'review_note']);
+    const out = R.all.map(o => {
+      const s = R.state[o.track_id] || {};
+      const st = (s.status && s.status !== 'pending') ? s.status : 'not_reviewed';
+      const r = Object.assign({}, o);
+      if (st === 'corrected') r.type = s.corrected_type;
+      const note = st === 'rejected' ? s.reason : st === 'corrected' ? 'model said ' + o.type : '';
+      return hdr.map(k => k === 'review_status' ? st : k === 'review_note' ? (note || '').replace(/,/g, ';') : r[k]).join(',');
+    });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([hdr.join(',') + '\n' + out.join('\n') + '\n'], { type: 'text/csv' }));
+    a.download = 'roadsense_reviewed_report.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('Reviewed CSV downloaded (' + R.all.length + ' rows, with review status).');
+  });
+  const pdf = () => { toast('Choose "Save as PDF" in the print window.'); setTimeout(() => window.print(), 200); };
+  document.getElementById('btn-download-pdf').addEventListener('click', pdf);
+  document.getElementById('btn-download-report-header').addEventListener('click', pdf);
+})();
+</script>
+
+</body></html>

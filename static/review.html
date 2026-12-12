@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadSense — Review detections</title>
+<script src="/review.js"></script>
+<style>
+  :root { --p:#5E23E8; --bg:#FAF7FF; --line:#D9D2EA; --ink:#1B1630; --mut:#6B6485; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header.top { display:flex; align-items:center; gap:24px; padding:10px 24px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  header.top img { height:40px; }
+  nav a { padding:8px 14px; border-radius:6px; color:var(--mut); text-decoration:none; font-weight:600; }
+  nav a.active { background:#EBE3FF; color:var(--p); }
+  main { max-width:1200px; margin:0 auto; padding:24px; }
+  h1 { margin:0 0 6px; }
+  .note { color:var(--mut); margin:0 0 16px; max-width:760px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0; }
+  .sum { font-weight:600; flex:1 1 100%; }
+  button, select { font:inherit; padding:7px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--p); color:#fff; border-color:var(--p); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:16px; }
+  .card { background:#fff; border:2px solid var(--line); border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+  .card.confirmed { border-color:#1B8A4B; } .card.rejected { border-color:#BA1A1A; opacity:.75; } .card.corrected { border-color:#B45309; }
+  .card img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:6px; border:1px solid var(--line); background:#eee; }
+  .top2 { display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:var(--p); }
+  .badge { font-size:12px; padding:2px 8px; border-radius:99px; background:#EEE; }
+  .badge.confirmed { background:#D6F5E3; color:#146B3A; } .badge.rejected { background:#FDE0E0; color:#8E1313; } .badge.corrected { background:#FDEBCF; color:#8A4A06; }
+  .meta { font-size:14px; } .meta a { color:var(--p); }
+  .acts { display:flex; flex-wrap:wrap; gap:6px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="/RoadSense_Pothole_Detection_Logo.png" alt="RoadSense">
+  <nav>
+    <a href="/">Video Detection</a><a href="/map.html">Map &amp; Analytics</a>
+    <a href="/report.html">Inspection Report</a><a class="active" href="/review.html">Review</a>
+  </nav>
+</header>
+<main>
+  <h1>Review detections</h1>
+  <p class="note">The model finds candidates and a person confirms them. Look at each image, then Confirm it, Reject it as a false alarm, or fix the type. Reviewed results are used on every page. Choices are saved in this browser.</p>
+  <div class="bar">
+    <div class="sum" id="sum"></div>
+    <select id="filter">
+      <option value="all">Show: all</option><option value="pending">Not reviewed</option>
+      <option value="confirmed">Confirmed</option><option value="corrected">Corrected</option><option value="rejected">Rejected</option>
+    </select>
+    <button id="confirm-rest">Confirm all not reviewed</button>
+        <button class="primary" onclick="location.href='/report.html'">View updated report →</button>
+            <button id="dl" class="primary">Download review.csv</button>
+    <button id="reset">Reset to saved file</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+(async function () {
+  await RS_REVIEW.ready;
+  const R = RS_REVIEW;
+  const TYPES = { pothole: 'Pothole', alligator_crack: 'Alligator crack', crack: 'Crack' };
+  const REASONS = ['shadow line', 'vegetation', 'water on road', 'vehicle or object', 'road marking', 'other'];
+  const fmt = s => { const t = parseFloat(s), m = Math.floor(t / 60);
+    return String(m).padStart(2, '0') + ':' + (t - m * 60).toFixed(1).padStart(4, '0'); };
+  const grid = document.getElementById('grid');
+  const filter = document.getElementById('filter');
+  const rows = R.all.slice().sort((a, b) => parseFloat(a.start) - parseFloat(b.start));
+
+  function render() {
+    const c = R.counts;
+    document.getElementById('sum').textContent =
+      `${c.total} automatic detections · ${c.confirmed} confirmed · ${c.corrected} corrected · ${c.rejected} rejected · ${c.pending} not reviewed yet`;
+    grid.innerHTML = rows.map(r => {
+      const s = R.state[r.track_id] || {};
+      const st = (s.status && s.status !== 'pending') ? s.status : 'pending';
+      if (filter.value !== 'all' && filter.value !== st) return '';
+      const badge = st === 'rejected' ? 'Rejected: ' + (s.reason || '')
+                  : st === 'corrected' ? 'Corrected to ' + TYPES[s.corrected_type]
+                  : st === 'confirmed' ? 'Confirmed' : 'Not reviewed';
+      const img = `/data/snapshots/${r.track_id}_${r.type}_${r.severity}.jpg`;
+      return `<div class="card ${st}" data-id="${r.track_id}">
+        <img src="${img}" loading="lazy" alt="Track ${r.track_id}">
+        <div class="top2"><span>TRACK #${r.track_id} · ${fmt(r.start)}</span><span class="badge ${st}">${badge}</span></div>
+        <div class="meta">Model says: <b>${TYPES[r.type]}</b> · ${r.severity} (est.) · ${Math.round(r.conf * 100)}% confidence ·
+          <a href="/?t=${r.start}">Watch in video</a></div>
+        <div class="acts">
+          <button data-act="confirm">✓ Confirm</button>
+          <select data-act="reject"><option value="">✗ Reject…</option>${REASONS.map(x => `<option>${x}</option>`).join('')}</select>
+          <select data-act="type"><option value="">↔ Wrong type…</option>${Object.keys(TYPES).filter(t => t !== r.type).map(t => `<option value="${t}">${TYPES[t]}</option>`).join('')}</select>
+          <button data-act="clear">Undo</button>
+        </div></div>`;
+    }).join('');
+  }
+
+  function act(e) {
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    const id = el.closest('.card').dataset.id, a = el.dataset.act;
+    if (a === 'confirm') R.set(id, { status: 'confirmed' });
+    else if (a === 'clear') R.set(id, { status: 'pending' });
+    else if (a === 'reject' && el.value) R.set(id, { status: 'rejected', reason: el.value });
+    else if (a === 'type' && el.value) R.set(id, { status: 'corrected', corrected_type: el.value, reason: 'type corrected by reviewer' });
+    else return;
+    render();
+  }
+  grid.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') act(e); });
+  grid.addEventListener('change', e => { if (e.target.tagName === 'SELECT') act(e); });
+  filter.addEventListener('change', render);
+
+  document.getElementById('confirm-rest').addEventListener('click', () => {
+    if (!confirm('Confirm every detection you have not reviewed yet? Only do this after looking at all the images.')) return;
+    rows.forEach(r => { const s = R.state[r.track_id]; if (!s || !s.status || s.status === 'pending') R.set(r.track_id, { status: 'confirmed' }); });
+    render();
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    if (confirm('Throw away your choices in this browser and go back to the saved review.csv?')) { R.reset(); render(); }
+  });
+  document.getElementById('dl').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([R.reviewCsv()], { type: 'text/csv' }));
+    a.download = 'review.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

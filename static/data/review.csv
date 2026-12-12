@@ -1,0 +1,5 @@
+track_id,status,reason,corrected_type
+18,rejected,shadow line,
+87,rejected,vegetation,
+98,rejected,water on road,
+8,corrected,model said alligator crack - reviewer says pothole,pothole

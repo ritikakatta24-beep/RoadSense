@@ -1,0 +1,15 @@
+jobs/
+backend/test15.mp4
+backend/test_out/
+
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+test.gpx
+test2.gpx
+static/data/gps_test*.csv
+
+*.mp4
+app.py
+!static/data/annotated.mp4

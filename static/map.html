@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoadSense — Map &amp; Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'light-primary': '#4500BE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5E23E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#6350A7',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7DEFF',
+        'light-on-secondary-container': '#1F0060',
+        'light-tertiary': '#722600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#370E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF7FF',
+        'light-on-background': '#1D1A25',
+        'light-surface': '#FDF7FF',
+        'light-surface-dim': '#DED7E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F1FF',
+        'light-surface-container': '#F2EBFA',
+        'light-surface-container-high': '#ECE5F5',
+        'light-surface-container-highest': '#E6E0EF',
+        'light-on-surface': '#1D1A25',
+        'light-surface-variant': '#E7DFF5',
+        'light-on-surface-variant': '#494456',
+        'light-outline': '#7A7488',
+        'light-outline-variant': '#CAC3D9',
+        'light-inverse-surface': '#322F3A',
+        'light-inverse-on-surface': '#F5EEFD',
+        'light-inverse-primary': '#CCBDFF',
+        'dark-primary': '#CCBDFF',
+        'dark-on-primary': '#350097',
+        'dark-primary-container': '#5E23E8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#CCBDFF',
+        'dark-on-secondary': '#341F75',
+        'dark-secondary-container': '#4E3A8F',
+        'dark-on-secondary-container': '#E7DEFF',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#591C00',
+        'dark-tertiary-container': '#993600',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121C',
+        'dark-on-background': '#E6E0EF',
+        'dark-surface': '#14121C',
+        'dark-surface-dim': '#14121C',
+        'dark-surface-bright': '#3B3743',
+        'dark-surface-container-lowest': '#0F0D17',
+        'dark-surface-container-low': '#1D1A25',
+        'dark-surface-container': '#211E29',
+        'dark-surface-container-high': '#2B2833',
+        'dark-surface-container-highest': '#36333E',
+        'dark-on-surface': '#E6E0EF',
+        'dark-surface-variant': '#494456',
+        'dark-on-surface-variant': '#CAC3D9',
+        'dark-outline': '#948EA2',
+        'dark-outline-variant': '#494456',
+        'dark-inverse-surface': '#E6E0EF',
+        'dark-inverse-on-surface': '#322F3A',
+        'dark-inverse-primary': '#6630F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="/review.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Application Header & Primary Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <img src="/RoadSense_Pothole_Detection_Logo.png" alt="RoadSense — Detect, Analyze, Report" class="h-10 w-auto object-contain">
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs">
+            <a href="/" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Video Detection</span>
+            </a>
+            <a href="/map.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-label">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Map &amp; Analytics</span>
+            </a>
+            <a href="/report.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Inspection Report</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_call</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Upload Video</span>
+          </a>
+
+          <a href="/report.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded font-label hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Download Report</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Header & Route Context -->
+      <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Oakridge Ave Corridor — Map &amp; Statistics
+          </h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+            Ward 4 · 2.4 km scanned · 49 road defects geotagged from dashcam inspection
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">6 Severe Hazards</span>
+          </span>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">31 Surface Cracks</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Top Numeric Statistics Strip -->
+      <section aria-label="Numeric road inspection statistics" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Potholes</span>
+            <span class="material-symbols-outlined text-[20px] text-light-error" aria-hidden="true">warning</span>
+          </div>
+          <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums">18</p>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-error">6 severe (&gt;30 cm) · 12 moderate</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Surface Cracks</span>
+            <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">timeline</span>
+          </div>
+          <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums">31</p>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">42.6 m combined crack length</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Road Health Score</span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">speed</span>
+          </div>
+          <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums">64<span class="text-headline-md text-light-on-surface-variant">/100</span></p>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Fair — Resurfacing advised</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Defect Density</span>
+            <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">route</span>
+          </div>
+          <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums">20.4<span class="text-headline-md text-light-on-surface-variant"> /km</span></p>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Across 2.4 km corridor</span>
+        </article>
+      </section>
+
+      <!-- Two-Column Map & Charts Stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Interactive GPS Route Map (7 cols) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">map</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Geotagged Defect Map
+              </h2>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs text-body-sm text-light-on-surface-variant">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-error inline-block"></span>
+                <span data-design-text-token="body-sm">Pothole</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs text-body-sm text-light-on-surface-variant">
+                <span class="w-2.5 h-2.5 rounded-full bg-warning inline-block"></span>
+                <span data-design-text-token="body-sm">Crack</span>
+              </span>
+            </div>
+          </header>
+
+          <div class="relative rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex-1 min-h-[340px]">
+            <svg viewBox="0 0 680 340" class="w-full h-full" role="img" aria-label="Interactive GPS map of Oakridge Ave showing pothole and crack locations">
+              <rect x="0" y="0" width="680" height="340" fill="#F8F1FF"></rect>
+              <path d="M0 75 H680 M0 170 H680 M0 265 H680 M120 0 V340 M290 0 V340 M460 0 V340 M590 0 V340" stroke="#E6E0EF" stroke-width="12" fill="none"></path>
+              <path d="M0 75 H680 M0 170 H680 M0 265 H680 M120 0 V340 M290 0 V340 M460 0 V340 M590 0 V340" stroke="#FFFFFF" stroke-width="7" fill="none"></path>
+
+              <text x="18" y="65" fill="#494456" font-size="12" font-family="Radio Canada Big, sans-serif">Elm Blvd</text>
+              <text x="18" y="158" fill="#1D1A25" font-size="13" font-weight="600" font-family="Radio Canada Big, sans-serif">Oakridge Ave</text>
+              <text x="18" y="255" fill="#494456" font-size="12" font-family="Radio Canada Big, sans-serif">Cedar St</text>
+
+              <!-- Inspected Route Polyline -->
+              <path d="M 45 170 L 290 170 L 460 170 L 635 120" stroke="#5E23E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+
+              <!-- Clickable Map Pins -->
+              <g class="map-pin cursor-pointer" data-pin="p1" transform="translate(185, 170)">
+                <circle r="13" fill="#BA1A1A" stroke="#FFFFFF" stroke-width="3"></circle>
+                <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Radio Canada Big, sans-serif">P1</text>
+              </g>
+              <g class="map-pin cursor-pointer" data-pin="c1" transform="translate(290, 170)">
+                <circle r="12" fill="#B45309" stroke="#FFFFFF" stroke-width="3"></circle>
+                <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Radio Canada Big, sans-serif">C1</text>
+              </g>
+              <g class="map-pin cursor-pointer" data-pin="p2" transform="translate(395, 170)">
+                <circle r="13" fill="#BA1A1A" stroke="#FFFFFF" stroke-width="3"></circle>
+                <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Radio Canada Big, sans-serif">P2</text>
+              </g>
+              <g class="map-pin cursor-pointer" data-pin="c2" transform="translate(530, 150)">
+                <circle r="12" fill="#B45309" stroke="#FFFFFF" stroke-width="3"></circle>
+                <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Radio Canada Big, sans-serif">C2</text>
+              </g>
+              <g class="map-pin cursor-pointer" data-pin="p3" transform="translate(605, 129)">
+                <circle r="13" fill="#BA1A1A" stroke="#FFFFFF" stroke-width="3"></circle>
+                <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Radio Canada Big, sans-serif">P3</text>
+              </g>
+            </svg>
+
+            <div class="absolute bottom-gutter-md left-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+              <span id="map-pin-dot" class="w-3 h-3 rounded-full bg-light-error shrink-0"></span>
+              <span id="map-pin-info" data-design-text-token="body-md" class="text-body-md text-light-on-surface">
+                Pin P1 · Severe Pothole (42 cm wide) · 37.7749° N, 122.4194° W · Frame 00:42.8
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Charts Column (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+          <!-- Severity Breakdown Chart -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">bar_chart</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+                  Severity &amp; Defect Breakdown
+                </h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">49 defects</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Severe Potholes (&gt;30 cm)</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">6 (12%)</span>
+                </div>
+                <div class="h-3 bg-light-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-light-error rounded-full w-[24%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Moderate Potholes (15–30 cm)</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">12 (25%)</span>
+                </div>
+                <div class="h-3 bg-light-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-light-primary rounded-full w-[42%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Alligator &amp; Edge Cracks</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">19 (39%)</span>
+                </div>
+                <div class="h-3 bg-light-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-warning rounded-full w-[68%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Linear Hairline Cracks</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">12 (24%)</span>
+                </div>
+                <div class="h-3 bg-light-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-light-secondary rounded-full w-[44%]"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Defect Density by Segment Chart -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">analytics</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+                  Defects by Road Segment
+                </h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Per 600 m</span>
+            </header>
+
+            <div class="grid grid-cols-4 gap-gutter-md items-end h-36 pt-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">11</span>
+                <div class="w-full max-w-[40px] bg-light-primary rounded-t h-[55%]"></div>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">0–0.6km</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-error tabular-nums">18</span>
+                <div class="w-full max-w-[40px] bg-light-error rounded-t h-[90%]"></div>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">0.6–1.2km</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">12</span>
+                <div class="w-full max-w-[40px] bg-warning rounded-t h-[60%]"></div>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">1.2–1.8km</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">8</span>
+                <div class="w-full max-w-[40px] bg-light-secondary rounded-t h-[40%]"></div>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">1.8–2.4km</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const pins = {
+        p1: { color: 'bg-light-error', text: 'Pin P1 · Severe Pothole (42 cm wide) · 37.7749° N, 122.4194° W · Frame 00:42.8' },
+        c1: { color: 'bg-warning', text: 'Pin C1 · Alligator Cracking (1.8 m) · 37.7753° N, 122.4188° W · Frame 00:58.1' },
+        p2: { color: 'bg-light-error', text: 'Pin P2 · Severe Pothole (36 cm wide) · 37.7758° N, 122.4179° W · Frame 01:15.4' },
+        c2: { color: 'bg-warning', text: 'Pin C2 · Longitudinal Seam (2.4 m) · 37.7764° N, 122.4169° W · Frame 01:49.0' },
+        p3: { color: 'bg-light-error', text: 'Pin P3 · Severe Pothole (31 cm wide) · 37.7771° N, 122.4158° W · Frame 02:04.2' }
+      };
+      document.querySelectorAll('.map-pin').forEach((pin) => {
+        pin.addEventListener('click', () => {
+          const info = pins[pin.getAttribute('data-pin')];
+          if (!info) return;
+          const dot = document.getElementById('map-pin-dot');
+          dot.className = `w-3 h-3 rounded-full shrink-0 ${info.color}`;
+          document.getElementById('map-pin-info').textContent = info.text;
+        });
+      });
+    })();
+  </script>
+  <script>
+(async function () {
+  const text = await (await fetch('/data/report.csv')).text();
+  const lines = text.trim().split('\n');
+  const head = lines[0].split(',');
+  const rows = lines.slice(1).map(l => {
+    const v = l.split(','); const o = {};
+    head.forEach((h, i) => o[h.trim()] = v[i].trim());
+    return o;
+  });
+
+  // video length, for "per minute"
+  const vid = document.createElement('video');
+  vid.preload = 'metadata';
+  vid.src = '/data/annotated.mp4';
+  const duration = await new Promise(res => {
+    vid.addEventListener('loadedmetadata', () => res(vid.duration));
+    vid.addEventListener('error', () => res(0));
+  });
+
+  const potholes = rows.filter(r => r.type === 'pothole');
+  const cracks   = rows.filter(r => r.type !== 'pothole');
+  const alligator = rows.filter(r => r.type === 'alligator_crack').length;
+  const sev = s => rows.filter(r => r.severity === s).length;
+  const sevP = s => potholes.filter(r => r.severity === s).length;
+  const perMin = duration ? (rows.length / (duration / 60)).toFixed(1) : '—';
+  const mins = duration ? Math.floor(duration / 60) + ':' + String(Math.round(duration % 60)).padStart(2, '0') : '—';
+
+  // header
+  document.querySelector('h1').textContent = 'Bike video — Map & Statistics';
+  document.querySelector('h1').nextElementSibling.textContent =
+    `Rural road · ${Math.round(duration)} s analysed · ${rows.length} detections (estimated, some damage is missed)`;
+  const badges = document.querySelectorAll('main > section:first-child span[data-component-id] > span');
+  if (badges[0]) badges[0].textContent = sev('High') + ' High severity';
+  if (badges[1]) badges[1].textContent = cracks.length + ' Cracks';
+
+  // four cards
+  const card = (label, icon, iconCls, value, sub, subCls) => `
+    <div class="flex items-center justify-between gap-gutter-xs">
+      <span class="font-label text-label-sm text-light-on-surface-variant">${label}</span>
+      <span class="material-symbols-outlined text-[20px] ${iconCls}" aria-hidden="true">${icon}</span>
+    </div>
+    <p class="font-display text-display-lg text-light-on-surface tabular-nums">${value}</p>
+    <span class="text-body-sm ${subCls}">${sub}</span>`;
+
+  const cards = document.querySelectorAll('section[aria-label="Numeric road inspection statistics"] article');
+  cards[0].innerHTML = card('Total Potholes', 'warning', 'text-light-error', potholes.length,
+    `${sevP('High')} high · ${sevP('Medium')} medium · ${sevP('Low')} low`, 'text-light-error');
+  cards[1].innerHTML = card('Cracks', 'timeline', 'text-warning', cracks.length,
+    `${alligator} alligator · ${cracks.length - alligator} single`, 'text-light-on-surface-variant');
+  cards[2].innerHTML = card('High Severity', 'priority_high', 'text-light-primary', sev('High'),
+    'Estimated from box size and position', 'text-light-on-surface-variant');
+  cards[3].innerHTML = card('Detections / min', 'speed', 'text-success', perMin,
+    `Over ${mins} of video`, 'text-light-on-surface-variant');
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+(async function () {
+  const parse = async url => {
+    const t = (await (await fetch(url, { cache: 'no-store' })).text()).trim().split('\n');
+    const h = t[0].split(',').map(s => s.trim());
+    return t.slice(1).map(l => { const v = l.split(','); const o = {}; h.forEach((k, i) => o[k] = v[i].trim()); return o; });
+  };
+  const det = await parse('/data/report.csv');
+  const gps = (await parse('/data/gps.csv')).map(r => ({ t: +r.time_s, lat: +r.lat, lon: +r.lon }));
+
+  // position at a given video second (linear between GPS points)
+  const at = t => {
+    if (t <= gps[0].t) return gps[0];
+    for (let i = 1; i < gps.length; i++) {
+      if (gps[i].t >= t) {
+        const a = gps[i - 1], b = gps[i], f = (t - a.t) / (b.t - a.t || 1);
+        return { lat: a.lat + (b.lat - a.lat) * f, lon: a.lon + (b.lon - a.lon) * f };
+      }
+    }
+    return gps[gps.length - 1];
+  };
+
+  // card: title, note, map container
+  const card = [...document.querySelectorAll('article')].find(a => (a.querySelector('h2') || {}).textContent?.includes('Geotagged'));
+  card.querySelector('h2').textContent = 'Defect Map';
+  const box = card.querySelector('div.relative');
+    card.style.display = 'flex';
+  card.style.flexDirection = 'column';
+  box.style.cssText = 'isolation:isolate; flex:1; display:flex; flex-direction:column; overflow:hidden; border-radius:8px; margin-top:12px; min-height:420px';
+  if (!gps.length) { box.textContent = "GPS location is needed to show the actual location. This video has no GPS data."; box.style.padding = "24px"; return; }
+  box.innerHTML = `
+    <div class="px-gutter-md py-gutter-xs bg-warning-container text-on-warning-container text-body-sm">
+      Demo route: GPS locations are simulated for this video.
+    </div>
+        <div id="map" style="flex:1;width:100%;min-height:380px"></div>`;
+
+  const map = L.map('map');
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  const line = L.polyline(gps.map(p => [p.lat, p.lon]), { color: '#5E23E8', weight: 5 }).addTo(map);
+
+  det.forEach(r => {
+    const p = at((parseFloat(r.start) + parseFloat(r.end)) / 2);
+    const isPot = r.type === 'pothole';
+    L.circleMarker([p.lat, p.lon], {
+      radius: 8, weight: 2, color: '#fff', fillOpacity: 1,
+      fillColor: isPot ? '#BA1A1A' : '#B45309'
+    }).addTo(map).bindPopup(
+      `<b>${r.type.replace('_', ' ')}</b> · ${r.severity} (est.)<br>` +
+      `Track #${r.track_id} · ${r.start} s · ${Math.round(r.conf * 100)}% conf`
+    );
+  });
+
+      const refit = () => { map.invalidateSize(); map.fitBounds(line.getBounds(), { padding: [40, 40] }); };
+  refit();
+  setTimeout(refit, 300);
+  window.addEventListener('load', refit);
+  new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById('map'));
+})();
+</script>
+<script>
+(async function () {
+  const text = await (await fetch('/data/report.csv')).text();
+  const lines = text.trim().split('\n');
+  const head = lines[0].split(',');
+  const rows = lines.slice(1).map(l => {
+    const v = l.split(','); const o = {};
+    head.forEach((h, i) => o[h.trim()] = v[i].trim());
+    return o;
+  });
+  const total = rows.length;
+  const cardByTitle = key => [...document.querySelectorAll('article')]
+    .find(a => (a.querySelector('h2') || {}).textContent?.includes(key));
+
+  // ---------- severity & type breakdown ----------
+  const sevCard = cardByTitle('Defect Breakdown');
+  sevCard.querySelector('h2').textContent = 'Severity & Type Breakdown';
+  sevCard.querySelector('header > span').textContent = total + ' detections';
+
+  const items = [
+    ['High severity (est.)',   rows.filter(r => r.severity === 'High').length,   'bg-light-error'],
+    ['Medium severity (est.)', rows.filter(r => r.severity === 'Medium').length, 'bg-warning'],
+    ['Low severity (est.)',    rows.filter(r => r.severity === 'Low').length,    'bg-success'],
+    ['Potholes',               rows.filter(r => r.type === 'pothole').length,         'bg-light-primary'],
+    ['Alligator cracks',       rows.filter(r => r.type === 'alligator_crack').length, 'bg-light-secondary'],
+    ['Cracks',                 rows.filter(r => r.type === 'crack').length,           'bg-light-secondary']
+  ];
+  sevCard.querySelector('div.flex.flex-col.gap-gutter-md').innerHTML = items.map(([name, n, cls]) => `
+    <div class="flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between">
+        <span class="text-body-md text-light-on-surface">${name}</span>
+        <span class="font-label text-label-sm text-light-on-surface tabular-nums">${n} (${Math.round(n / total * 100)}%)</span>
+      </div>
+      <div class="h-3 bg-light-surface-container rounded-full overflow-hidden">
+        <div class="h-full ${cls} rounded-full" style="width:${n / total * 100}%"></div>
+      </div>
+    </div>`).join('');
+
+  // ---------- detections over time ----------
+  const vid = document.createElement('video');
+  vid.preload = 'metadata'; vid.src = '/data/annotated.mp4';
+  const duration = await new Promise(res => {
+    vid.addEventListener('loadedmetadata', () => res(vid.duration));
+    vid.addEventListener('error', () => res(0));
+  }) || Math.max(...rows.map(r => parseFloat(r.end)));
+
+  const BIN = 10;
+  const nBins = Math.ceil(duration / BIN);
+  const bins = Array(nBins).fill(0);
+  rows.forEach(r => { bins[Math.min(nBins - 1, Math.floor(parseFloat(r.start) / BIN))]++; });
+  const max = Math.max(...bins, 1);
+
+  const timeCard = cardByTitle('Road Segment');
+  timeCard.querySelector('h2').textContent = 'Detections Over Time';
+  timeCard.querySelector('header > span').textContent = 'Per ' + BIN + ' s of video';
+  const chart = timeCard.querySelector('div.grid');
+  chart.className = 'flex items-end gap-1 h-36 pt-gutter-md border-b border-light-outline-variant pb-gutter-sm';
+  chart.innerHTML = bins.map((n, i) => `
+    <div class="flex-1 flex flex-col items-center justify-end gap-gutter-xs h-full min-w-0">
+      <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">${n}</span>
+      <div class="w-full bg-light-primary rounded-t" style="height:${n / max * 70}%; min-height:2px"></div>
+      <span class="text-body-sm text-light-on-surface-variant" style="font-size:10px">${i * BIN}s</span>
+    </div>`).join('');
+})();
+</script>
+</body></html>
