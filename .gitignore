@@ -13,3 +13,5 @@ static/data/gps_test*.csv
 *.mp4
 app.py
 !static/data/annotated.mp4
+*.mov
+!docs/demo.mp4
