@@ -2,7 +2,10 @@
 
 Detect potholes and cracks in road videos, track them across frames, estimate severity, and review the results in a web app.
 
-**Demo video:** [Watch the screen recording](https://github.com/ritikakatta24-beep/RoadSense/raw/main/docs/demo.mp4) (5 MB)
+**Demo video:**
+
+https://github.com/user-attachments/assets/ecb52926-2a68-49e1-8289-144db50e6590
+
 
 ![RoadSense logo](static/RoadSense_Pothole_Detection_Logo.png)
 
